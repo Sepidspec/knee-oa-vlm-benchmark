@@ -1,24 +1,37 @@
 cff-version: 1.2.0
-message: "If you use this code or its recorded results, cite this repository and the fixed version used."
 type: software
-title: "Knee OA Grading: Compact Vision–Language Model versus ResNet-18"
+message: "Please cite the software release and version used in your analysis."
+title: "Knee osteoarthritis grading with a compact vision–language model and ResNet-18"
 authors:
   - family-names: Azadian
     given-names: Sepideh
-version: 1.0.0
-date-released: '2026-11-18'
-repository-code: 'https://github.com/Sepidspec/knee-oa-vlm-benchmark'
-url: 'https://github.com/Sepidspec/knee-oa-vlm-benchmark'
 abstract: >-
-  Reproducibility package for a master thesis evaluating direct five-grade
-  Kellgren–Lawrence classification with Qwen2.5-VL-3B-Instruct and ResNet-18,
-  including limited-label LoRA, calibration, selective prediction, controls
-  and computational cost. Includes a complete publication notebook,
-  immutable recorded outputs and CPU analysis reproduction utilities.
+  Audited software and derived results for a retrospective study of Kellgren–Lawrence
+  grading on a public knee radiograph benchmark. The primary comparison pairs
+  frozen Qwen2.5-VL-3B-Instruct with ResNet-18. The study also evaluates prompting,
+  matched-label adaptation, calibration, selective prediction, input controls
+  and resource use. EfficientNetV2-S is a post hoc test comparison.
+  InternVL3.5 and MedGemma are development pilots.
 keywords:
   - knee osteoarthritis
+  - radiography
   - Kellgren–Lawrence grading
-  - vision-language models
-  - ResNet-18
-  - LoRA
+  - vision–language models
   - reproducibility
+references:
+  - type: data
+    authors:
+      - family-names: Chen
+        given-names: Pingjun
+    title: "Knee Osteoarthritis Severity Grading Dataset"
+    doi: "10.17632/56rmx5bjcr.1"
+    version: "1"
+    year: 2018
+    license: CC-BY-4.0
+    url: "https://data.mendeley.com/datasets/56rmx5bjcr/1"
+# When confirmed, add the software's version, date-released and version-specific
+# Zenodo doi as top-level fields. The DOI above belongs only to Chen's dataset.
+
+version: "v1.0.0"
+repository-code: "https://github.com/Sepidspec/knee-oa-vlm-benchmark"
+license-url: "https://github.com/Sepidspec/knee-oa-vlm-benchmark/blob/v1.0.0/LICENSE"

@@ -1,139 +1,68 @@
-# Knee OA grading: compact vision–language model versus ResNet-18
+# Radiographic grading of knee osteoarthritis
 
-Research code and recorded results for Sepideh Azadian's Master Thesis Project
-at the University of Europe for Applied Sciences, Potsdam.
+Attributed release. This repository reproduces a retrospective comparison of a compact vision–language model and a supervised CNN on a public five-grade Kellgren–Lawrence (KL) benchmark. The main notebook runs offline on CPU from archived case-level predictions. It recreates the seven research-question analyses and the additional model comparisons. Separate workflows cover image-level checks, fitting and inference.
 
-The study compares direct five-grade Kellgren–Lawrence (KL 0–4) classification
-using **Qwen2.5-VL-3B-Instruct** and **ResNet-18** on a fixed public knee X-ray
-benchmark. It evaluates grading, prompt and demonstration sensitivity,
-limited-label LoRA adaptation, calibration, selective prediction, perturbation
-controls and computational cost on a Kaggle Tesla T4.
+## Primary finding
 
-**Status:** the recorded study completed on 18 November 2026. The repository
-contains the complete available notebook, a CPU reproduction path and the
-unchanged analysis output ZIP. The publication notebook includes documented
-resume/export improvements. The exact final executed, resumed Kaggle notebook
-was not present in the output backups; see [source provenance](docs/SOURCE_PROVENANCE.json).
+On 1,656 held-out knees from 828 bilateral source records, frozen Qwen2.5-VL-3B-Instruct with the minimal prompt assigned KL2 throughout. Full-training ResNet-18 achieved quadratic weighted kappa (QWK) of 0.7422. The prespecified paired difference, Qwen minus ResNet, was −0.7422 (95% group-bootstrap interval −0.7694 to −0.7125).
 
-## Main recorded results
+| Model or configuration | Cohort | QWK | Interpretation |
+|---|---:|---:|---|
+| Qwen2.5-VL-3B, frozen minimal prompt | 1,656 test knees | 0.0000 | Primary comparison, 447 exact grades |
+| Full-training ResNet-18 | 1,656 test knees | 0.7422 | Primary comparison, 1,028 exact grades |
+| Qwen LoRA at the 20% label budget | 1,656 test knees | 0.1382 | Same downstream training cases as subset ResNet |
+| Subset ResNet-18 at the 20% label budget | 1,656 test knees | 0.5535 | 674 exact grades compared with 673 for LoRA |
+| EfficientNetV2-S | 1,656 test knees | 0.8144 | Post hoc comparison, original CUDA inference |
+| InternVL3.5-4B and MedGemma 1.5 4B | Development pilots | See pilot tables | InternVL used two prompts. MedGemma's legacy 50-case run and corrected five-case diagnostic used different input formats. |
 
-All eight configurations completed all **1,656** eligible held-out test cases.
-These are measurements from this run, not expected values or simulated results.
+## Run on Kaggle
 
-| Configuration | Test accuracy | QWK | Macro F1 | KL1 recall | Mean warm time / image |
-|---|---:|---:|---:|---:|---:|
-| ResNet-18, full training split | 62.08% | 0.7422 | 0.5811 | 6.08% | 4.73 ms |
-| ResNet-18, 20% of training groups | 40.70% | 0.5535 | 0.4212 | 35.81% | 4.67 ms |
-| Frozen VLM, minimal prompt P0 | 26.99% | 0.0000 | 0.0850 | 0.00% | 278.41 ms |
-| Frozen VLM, rubric P1 | 38.89% | 0.0291 | 0.1281 | 0.00% | 302.47 ms |
-| Frozen VLM, rubric + five examples S1 | 24.82% | 0.0438 | 0.1197 | 0.00% | 1,027.00 ms |
-| Frozen VLM, sensitivity examples S2 | 26.99% | 0.0135 | 0.1025 | 0.00% | 1,026.88 ms |
-| Frozen VLM, sensitivity examples S3 | 27.05% | 0.0059 | 0.0976 | 0.00% | 1,029.46 ms |
-| VLM + LoRA, 20% of training groups | 40.64% | 0.1382 | 0.1651 | 0.00% | 295.50 ms |
+1. Import [the five-model notebook](notebooks/Knee_OA_Five_Models.ipynb) into a Python Kaggle notebook.
+2. Select **Accelerator → None**. The default statistical analysis needs no data attachment, model weights, login token or internet access.
+3. Choose **Save Version → Save & Run All**. Allow **10–30 minutes** plus session startup. Download `Knee_OA_Thesis_Results.zip` from the output. The archive contains 27 CSV tables, 25 PDF figures, a caption index and a run receipt.
 
-Quality uses the full test cohort. Runtime uses a separate fixed 100-group
-cohort with three timed repeats, batch size one, warm models and synchronization
-instrumentation. Loading and target disk reads are separate; support images
-are processed on each attempt. Hardware and measurement boundaries matter.
+## Run locally
 
-The primary contrast is **QWK(P0) − QWK(full CNN) = −0.7422**, with a paired
-provisional-prefix bootstrap 95% interval of **[−0.7694, −0.7125]**.
-The frozen P0 VLM selects KL2 for every test image. High completion therefore
-does not demonstrate useful grading.
-
-![Paired test confusion matrices](results/figures/Figure_01.png)
-
-See [interpretation and limitations](docs/RESULTS.md), the
-[table and figure index](docs/OUTPUT_INDEX.md), and the
-[recorded CSV tables](results/tables).
-
-## Check the recorded results — no GPU or dataset download
-
-Clone or download this repository, enter its directory, and run:
+From the repository root, use 64-bit Python 3.12. To verify the delivered files, run the first command below. It uses only Python's standard library. The subsequent commands run all statistical notebook cells in a fresh directory, without training or GPU inference.
 
 ```bash
-python scripts/verify_results.py
-```
-
-This command uses only Python's standard library. It checks archive integrity,
-194 output hashes, the available frozen files, test identities and labels,
-probabilities, independently recomputed metrics, timing summaries, browsable
-result copies and notebook syntax. Three trained weight files are intentionally
-absent from the public analysis archive.
-
-To regenerate all numerical analyses and figures from the saved predictions:
-
-```bash
+python scripts/verify_release.py
 python -m venv .venv
-# Linux/macOS:
 source .venv/bin/activate
-# Windows PowerShell instead: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements-analysis.txt
-python scripts/reproduce_analysis.py --output reproduced
+python -m pip install -r requirements.txt
+python scripts/reproduce.py
 ```
 
-The CPU analysis does not load model weights or contact a model API. It
-regenerates **Tables 5–18 and Figures 1–14** with the recorded 2,000 bootstrap
-resamples and compares the tables and secondary contrasts to the original
-snapshot. Use a new output directory for each run. Plot bytes may differ across
-font/rendering environments; numerical outputs are compared with explicit
-tolerances. See [reproduction instructions](docs/REPRODUCING.md).
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. The replay prints the results path under `build/`. To choose another new directory, pass `--output-dir runs/my-replay`. To verify a previously generated ZIP, run `python scripts/reproduce.py --verify-archive /path/to/Knee_OA_Thesis_Results.zip`. The checked-in results remain available while the notebook runs. The default check requires exact PDF bytes. On another rendering stack, install `pypdf` and add `--allow-plot-differences` to validate numerical tables and list each nonidentical figure for visual inspection.
 
-The repository preparation check regenerated all seven research questions:
-**14 numbered tables and six primary/secondary contrast files matched** the
-recorded results. See [validation evidence](docs/VALIDATION.md). Training and
-GPU inference were not repeated during repository preparation.
+## Repository contents
 
-For a manual GitHub upload, follow [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
-
-## Run the full models on Kaggle
-
-Import [notebooks/Knee_OA_Study.ipynb](notebooks/Knee_OA_Study.ipynb) into Kaggle,
-attach the [source dataset](https://www.kaggle.com/datasets/shashwatwork/knee-osteoarthritis-dataset-with-severity),
-enable Internet for dependency/model downloads and select a GPU accelerator.
-The original run used a Tesla T4.
-
-For a **new** study, run the notebook in order in `mode='study'`; section 5a is
-pilot-only. The default reproduction directory is separate from the completed
-study. The publication notebook pins the recorded base-model revision.
-Do not rerun training merely to inspect the saved results.
-
-For an existing **full backup**, use the resume workflow in
-[docs/REPRODUCING.md](docs/REPRODUCING.md). The analysis ZIP alone cannot resume
-model inference because it omits trained weights.
-
-## What is included
-
-| Location | Contents |
+| Path | Use |
 |---|---|
-| `notebooks/Knee_OA_Study.ipynb` | Complete Kaggle preparation, training, freeze, test, RQ1–RQ7 and export pipeline |
-| `src/knee_oa/analysis.py` | CPU versions of the notebook's numerical analysis functions |
-| `scripts/` | Integrity/metric verification, cached analysis reproduction, private full backup |
-| `artifacts/Knee_OA_study_outputs.zip` | Unchanged 195-file analysis snapshot: predictions, scores, logs, audit and frozen protocol |
-| `results/tables/`, `results/figures/` | Browsable copies of all final tables and figures |
-| `results/protocol/` | Key recorded settings, prompts, revision, temperatures and thresholds |
-| `docs/` | Methods, data access, reproduction, results, provenance and validation evidence |
-| `.github/workflows/verify.yml` | CPU-only integrity and metric checks on GitHub Actions |
-| `CITATION.cff` | Citation metadata for the repository |
+| [notebooks/](notebooks/) | Canonical CPU reproduction notebook. Self-contained statistical inputs and model workflow descriptions. |
+| [model_code/](model_code/) | Twelve standalone historical, replay and prospective GPU workflows. The file guide explains which ones generated study evidence. |
+| [scripts/](scripts/) | Validate the release, reproduce results and extract case-level records. |
+| [data/](data/) | Checksummed fields for restoring complete source records for optional model replays. |
+| [results/Captions.csv](results/Captions.csv) | Index of all seven × three core tables and figures, plus six supplementary tables and four supplementary figures. |
+| [results/additional_models/](results/additional_models/) | Post hoc EfficientNet and distinct 414-, 50- and five-case development comparisons. |
+| [audit/](audit/) | Image and label verification, source-level replay code, per-case CNN checks, numerical precision checks and corrected secondary-test comparisons. |
+| [Technical audit](docs/technical-audit.md) | Methods, verified outcomes, corrections and limits for all seven research questions. |
+| [Workflow and data guide](docs/workflows.md) | Model code map, variable meanings, optional GPU inputs and reproduction boundaries. |
+| [Raw-data and checkpoint replay](docs/raw-replay.md) | Verify the public PNGs and bilateral grades; replay the fitted CNNs from the original radiographs. |
+| [SHA256SUMS](SHA256SUMS) | SHA-256 digests for every distributed repository file except the manifest itself. |
 
-The 15.43 MiB analysis ZIP is tracked deliberately. Raw radiographs, pretrained
-base weights and trained CNN/LoRA weights are excluded. Keep the full study
-backup privately for cross-session recovery. Dependencies and third-party
-materials retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-and [LICENSE](LICENSE).
+## Data and scope
 
-## Scope
+The reference is the deposited KL label for each side in Pingjun Chen's *Knee Osteoarthritis Severity Grading Dataset*, version 1 (2018), derived from the Osteoarthritis Initiative. All 9,786 study image files matched the public source. All 8,260 retained grades matched 4,130 publisher bilateral records. Validation contained separate calibration and protocol-development groups. Clinical registry linkage and the original per-knee reader/adjudication records were unavailable. The additional 1,526 automatic-test crops had group identifiers overlapping the test split and were excluded. [Original data, DOI 10.17632/56rmx5bjcr.1](https://doi.org/10.17632/56rmx5bjcr.1) · [Dataset methods](https://doi.org/10.1016/j.compmedimag.2019.06.002)
 
-This is an engineering benchmark of current radiographic KL grading. Grouping
-uses provisional seven-digit filename prefixes; participant independence and
-reader/visit linkage were not established. There are 150,002 cross-split dHash
-screening flags, without automatic exclusions or relabeling. Foundation-model
-pretraining exposure cannot be excluded. The intervals do not estimate
-run-to-run training variation. There is no external or patient-care validation.
+The group bootstrap measures test-case variability for fixed fitted models. There was one training seed and no external clinical cohort. Hold-out testing, post hoc analysis and development pilots are identified separately in all results. The historical 50-case MedGemma input duplicated the beginning-of-sequence token. The corrected format was evaluated on five cases. Unavailable LoRA selection-fit memory peaks are marked as such.
 
-## Cite in a thesis
+## Rights
 
-Use the repository URL together with a fixed release or commit identifier in
-the thesis's **Code availability** section. GitHub's **Cite this repository**
-control reads `CITATION.cff`. See [docs/CITATION.md](docs/CITATION.md) for a citation
-and availability statement. A DOI is not assigned by this repository.
+Refer to [the study rights notice](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and [the Qwen notice](Notice). The image files and foundation-model weights are obtained from their respective providers. The optional fitted parameter archive is separate from the Git source.
+
+## Cite this release
+
+Use the authors in CITATION.cff and version v1.0.0.
+
+GitHub release: https://github.com/Sepidspec/knee-oa-vlm-benchmark/releases/tag/v1.0.0

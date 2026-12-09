@@ -1,0 +1,13 @@
+Cohort,Model,Configuration,Evidence,Output rule,Images,Correct,Accuracy,QWK,Macro F1,KL1 recall,MAE
+Balanced development pilot,ResNet-18 (full),cnn_full,Balanced development pilot,Classifier argmax,50,33,0.66,0.8666666666666667,0.5993221690590111,0.0,0.44
+Balanced development pilot,EfficientNetV2-S,full_refit,Balanced development pilot,Classifier argmax,50,36,0.72,0.9178743961352657,0.72279176201373,0.4,0.3
+Balanced development pilot,ResNet-18 (20%),cnn_20,Balanced development pilot,Classifier argmax,50,20,0.4,0.6153846153846154,0.3755606758832565,0.2,0.8
+Balanced development pilot,Qwen P0,vlm_p0,Balanced development pilot,Five candidate grade scores,50,10,0.2,0.0,0.06666666666666667,0.0,1.2
+Balanced development pilot,Qwen P1 rubric,vlm_p1,Balanced development pilot,Five candidate grade scores,50,9,0.18,-0.04109589041095907,0.06206896551724138,0.0,2.04
+Balanced development pilot,Qwen S1 few-shot,vlm_s1,Balanced development pilot,Five candidate grade scores,50,8,0.16,-0.01869158878504673,0.06037735849056604,0.0,1.26
+Balanced development pilot,Qwen S2 few-shot,vlm_s2,Balanced development pilot,Five candidate grade scores,50,9,0.18,-0.03846153846153855,0.0642857142857143,0.0,1.24
+Balanced development pilot,Qwen S3 few-shot,vlm_s3,Balanced development pilot,Five candidate grade scores,50,11,0.22,0.01941747572815533,0.100944669365722,0.0,1.18
+Balanced development pilot,Qwen LoRA (20%),lora_20,Balanced development pilot,Five candidate grade scores,50,12,0.24,0.13636363636363635,0.17407805227354095,0.0,1.68
+Balanced development pilot,InternVL P0,P0,Balanced development pilot,Parsed generated response,50,10,0.2,0.18604651162790697,0.09276018099547512,0.0,1.22
+Balanced development pilot,InternVL rubric/features,rubric_features,Balanced development pilot,Parsed generated response,50,10,0.2,0.0,0.06896551724137931,0.0,1.98
+Balanced development pilot,MedGemma 1.5 4B P0,medgemma15_p0,Balanced development pilot,"Five candidate grade scores, legacy double-BOS input",50,10,0.2,0.0,0.06666666666666667,0.0,1.4

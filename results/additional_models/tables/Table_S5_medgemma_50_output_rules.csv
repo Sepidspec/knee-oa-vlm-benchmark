@@ -1,0 +1,3 @@
+Cohort,Model,Input format,Output rule,Completed,Valid grades,Correct,Possibly truncated generated texts,Eligible images,Accuracy among all eligible,Accuracy among valid grades
+Balanced development pilot,MedGemma 1.5 4B,Legacy double-BOS,Highest of five candidate scores,50,50,10,,50,0.2,0.2
+Balanced development pilot,MedGemma 1.5 4B,Legacy double-BOS,"Generated text, strict single-digit parser",50,0,0,4.0,50,0.0,

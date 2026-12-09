@@ -1,0 +1,13 @@
+Cohort,Model,Configuration,Evidence,Output rule,Images,Correct,Accuracy,QWK,Macro F1,KL1 recall,MAE
+Development diagnostic · scored,MedGemma: legacy digits,medgemma_legacy_digits,Five-image development diagnostic,Five candidate grade scores,5,1,0.2,0.0,0.06666666666666667,0.0,1.4
+Development diagnostic · scored,MedGemma: native digits,medgemma_native_digits,Five-image development diagnostic,Five candidate grade scores,5,1,0.2,0.0,0.06666666666666667,0.0,1.4
+Development diagnostic · scored,MedGemma: native prefill,medgemma_native_prefill,Five-image development diagnostic,Five candidate grade scores,5,1,0.2,0.0,0.06666666666666667,0.0,1.4
+Development diagnostic · scored,Qwen: native 224,qwen_native224_digits,Five-image development diagnostic,Five candidate grade scores,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · scored,Qwen: native 448,qwen_native448_digits,Five-image development diagnostic,Five candidate grade scores,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · scored,Qwen: native 448 prefill,qwen_native448_prefill,Five-image development diagnostic,Five candidate grade scores,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · written,MedGemma: legacy digits,medgemma_legacy_digits,Five-image development diagnostic,Explicit grade in complete response,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · written,MedGemma: native digits,medgemma_native_digits,Five-image development diagnostic,Explicit grade in complete response,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · written,MedGemma: native prefill,medgemma_native_prefill,Five-image development diagnostic,Explicit grade in complete response,5,1,0.2,0.0,0.06666666666666667,0.0,1.4
+Development diagnostic · written,Qwen: native 224,qwen_native224_digits,Five-image development diagnostic,Explicit grade in complete response,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · written,Qwen: native 448,qwen_native448_digits,Five-image development diagnostic,Explicit grade in complete response,5,1,0.2,0.0,0.06666666666666667,0.0,1.2
+Development diagnostic · written,Qwen: native 448 prefill,qwen_native448_prefill,Five-image development diagnostic,Explicit grade in complete response,5,1,0.2,0.0,0.06666666666666667,0.0,1.2

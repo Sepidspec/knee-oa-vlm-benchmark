@@ -1,0 +1,2 @@
+Contrast,Paired n,QWK difference,Lower 95%,Upper 95%,Excluded P0,Excluded ResNet,Valid draws
+Qwen P0 − ResNet full,1656,-0.7422383602260276,-0.7694312440582723,-0.7125184742623627,0,0,2000

@@ -1,0 +1,36 @@
+{
+  "study_file_sha256_checks": 194,
+  "frozen_protocol_sha256_checks": 44,
+  "recovered_weights": [
+    {
+      "model": "ResNet_full",
+      "archive_member": "checkpoints/cnn_full.pt",
+      "bytes": 44791435,
+      "sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da",
+      "matches_received_audit": true,
+      "verification": "saved file bytes verified; loading and inference not rerun"
+    },
+    {
+      "model": "ResNet_20",
+      "archive_member": "checkpoints/cnn_20.pt",
+      "bytes": 44785867,
+      "sha256": "02584b815df67283506e2584d77cafeae9be7867cd6b9758b689ce7069f2bd69",
+      "matches_received_audit": true,
+      "verification": "saved file bytes verified; loading and inference not rerun"
+    },
+    {
+      "model": "Qwen_LoRA_20",
+      "archive_member": "checkpoints/lora_20/adapter_model.safetensors",
+      "bytes": 7391728,
+      "sha256": "591179497a7222de84175c4bea7e3cc37330a354344daffe88e663771f43889f",
+      "matches_received_audit": true,
+      "verification": "saved file bytes verified; loading and inference not rerun"
+    }
+  ],
+  "report_input_study_members_checked": 139,
+  "compact_case_score_rows_compared_to_full_jsonl": 22556,
+  "source_extension_archives_verified": 5,
+  "independent_model_cohort_metric_rows": 42,
+  "metric_tolerance": 1e-12,
+  "verification_scope": "These original archive and checkpoint-integrity checks preceded the independent raw-image replays. The later CPU inference checks are documented in audit/resnet and audit/efficientnet."
+}

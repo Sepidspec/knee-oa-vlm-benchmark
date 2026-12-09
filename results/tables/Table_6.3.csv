@@ -1,0 +1,4 @@
+Target image,Cases,Predicted KL2,Changed grade,Accuracy,Mean raw P(KL2),Mean |Δ P(KL2)|
+Original,100,100,0,0.25,0.43088654379051605,0.0
+Black image,100,100,0,0.25,0.3961702950923376,0.03586559929050118
+Other case’s radiograph,100,100,0,0.25,0.430886543790516,0.012591705053505852

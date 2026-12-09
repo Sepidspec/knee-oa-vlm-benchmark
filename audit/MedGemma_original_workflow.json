@@ -1,0 +1,51 @@
+{
+  "original_source_file": "MedGemma15_Original_Legacy50.ipynb",
+  "original_source_sha256": "4f7bcf2587934b7e99bbfb866222690f0c8ac00ca898f9e785a6005204aaf1f2",
+  "source_size_bytes": 36169,
+  "pilot_archive": "MedGemma15_pilot50_44d9537720ee3f28.zip",
+  "pilot_archive_sha256": "e9fca58b4b1a1859b676c9361e6c72211be86eb77c29fe80393cd7e2a97bd7fe",
+  "diagnostic_archive": "Knee_OA_Model_Diagnostics_26bc1fc2f288ad03.zip",
+  "diagnostic_archive_sha256": "24e54adef96ef37e59c2dedda6550aadafca237aabcecafc23caff1cdae392d2",
+  "experiment_plan_matches_reconstructed_original_source_dict": true,
+  "exact_plan_sha256": "44d9537720ee3f283f8fd127f7e8512263f1e045692e05600382fa832934da46",
+  "model_revision_recorded_at_execution": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b",
+  "original_revision_selection": "Original code resolved model repository HEAD at run start and then pinned its SHA within the session; a repeat should pin the recorded revision explicitly.",
+  "model": "google/medgemma-1.5-4b-it",
+  "legacy_input": "The template was rendered as text, then passed with the image to the default processor with no add_special_tokens override; the legacy diagnostic directly measured 2 leading BOS tokens on all 5 paired cases.",
+  "geometry": {
+    "working_crops": "224 x 224 grayscale PNGs converted to RGB",
+    "observed_all_50_tensor_shape": [
+      1,
+      3,
+      896,
+      896
+    ],
+    "pan_and_scan": false,
+    "observed_all_50_context_tokens": 315,
+    "distinct_processed_image_hashes": 50
+  },
+  "comparison_to_5_case_diagnostic": {
+    "confirmed_legacy_bos_counts": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "confirmed_native_bos_counts": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "legacy_case_pixel_hashes_match_original_pilot": true,
+    "legacy_candidate_scores_match_all_25": true,
+    "legacy_context": 315,
+    "native_context": 314
+  },
+  "interpretation": "Both saved notebooks match each other and the historical code path and exact plan. The historical pilot archive contains plan/predictions but no executed notebook or source-file hash, so it cannot attest that a particular copy was the file executed.",
+  "hash_scope": "original_source_sha256 and source_size_bytes describe the recovered historical pre-review file. The distributed notebook is the anonymized version; its bytes are listed separately in the release checksums.",
+  "review_source_sha256": "0df76fe56a4b40f5d4eb789221ec0aa8ffd99d7aad78d90007db3dd33432478d",
+  "review_source_size_bytes": 38350
+}

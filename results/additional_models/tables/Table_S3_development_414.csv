@@ -1,0 +1,10 @@
+Cohort,Model,Configuration,Evidence,Output rule,Images,Correct,Accuracy,QWK,Macro F1,KL1 recall,MAE
+Development,ResNet-18 (full),cnn_full,Original development,Classifier argmax,414,265,0.6400966183574879,0.74667313480557,0.6257257552147056,0.1267605633802817,0.5048309178743962
+Development,EfficientNetV2-S,full_refit,Post hoc development,Classifier argmax,414,277,0.6690821256038647,0.84169274461251,0.708119998283637,0.49295774647887325,0.3695652173913043
+Development,ResNet-18 (20%),cnn_20,Original development,Classifier argmax,414,169,0.4082125603864734,0.5612824288173203,0.416543699877397,0.36619718309859156,0.7898550724637681
+Development,Qwen P0,vlm_p0,Original development,Five candidate grade scores,414,109,0.2632850241545894,0.0,0.08336520076481836,0.0,1.1570048309178744
+Development,Qwen P1 rubric,vlm_p1,Original development,Five candidate grade scores,414,164,0.3961352657004831,0.00842484979328284,0.13476702508960572,0.0,1.2342995169082125
+Development,Qwen S1 few-shot,vlm_s1,Original development,Five candidate grade scores,414,96,0.2318840579710145,0.052730218549537966,0.10630021141649049,0.0,1.2198067632850242
+Development,Qwen S2 few-shot,vlm_s2,Original development,Five candidate grade scores,414,109,0.2632850241545894,0.008651138981315531,0.0948626853888231,0.0,1.1642512077294687
+Development,Qwen S3 few-shot,vlm_s3,Original development,Five candidate grade scores,414,110,0.26570048309178745,0.013599295576056325,0.09570537570537571,0.0,1.1545893719806763
+Development,Qwen LoRA (20%),lora_20,Original development,Five candidate grade scores,414,172,0.41545893719806765,0.16501562010057247,0.23295795047282158,0.0,1.1207729468599035
