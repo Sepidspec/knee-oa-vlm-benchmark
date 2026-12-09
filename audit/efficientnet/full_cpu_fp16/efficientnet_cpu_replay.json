@@ -1,0 +1,45 @@
+{
+  "checkpoint_sha256": "a87c0eef1a55dfc8f60e8cdeb4f048cbb4490ed6fa4d07e2cd4d1f717e373b87",
+  "checkpoint_bytes": 81599487,
+  "python": "3.12.16",
+  "torch": "2.11.0+cpu",
+  "torchvision": "0.26.0+cpu",
+  "pillow": "13.0.0",
+  "cpu_precision": "FP16 autocast on FP32 checkpoint",
+  "original_precision": "CUDA FP16 autocast on FP32 checkpoint",
+  "device": "CPU",
+  "batch": 8,
+  "threads": 6,
+  "cohorts": {
+    "test": {
+      "images": 1656,
+      "grade_matches": 1655,
+      "mismatching_case_ids": [
+        "c_f584032edff1591308e1"
+      ],
+      "checked_scores": 8280,
+      "max_absolute_score_difference": 0.018798828125,
+      "mean_absolute_score_difference": 0.002569421650706858,
+      "case_max_difference_p95": 0.0100250244140625,
+      "original_correct": 1073,
+      "cpu_correct": 1073,
+      "seconds": 546.6,
+      "cpu_QWK": 0.8143303579400653,
+      "original_QWK": 0.8143689054934472
+    },
+    "development": {
+      "images": 414,
+      "grade_matches": 414,
+      "mismatching_case_ids": [],
+      "checked_scores": 2070,
+      "max_absolute_score_difference": 0.015625,
+      "mean_absolute_score_difference": 0.0023563698294082128,
+      "case_max_difference_p95": 0.0087890625,
+      "original_correct": 277,
+      "cpu_correct": 277,
+      "seconds": 139.12,
+      "cpu_QWK": 0.84169274461251,
+      "original_QWK": 0.84169274461251
+    }
+  }
+}

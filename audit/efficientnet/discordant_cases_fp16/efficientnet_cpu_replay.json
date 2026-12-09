@@ -1,0 +1,46 @@
+{
+  "checkpoint_sha256": "a87c0eef1a55dfc8f60e8cdeb4f048cbb4490ed6fa4d07e2cd4d1f717e373b87",
+  "checkpoint_bytes": 81599487,
+  "python": "3.12.16",
+  "torch": "2.11.0+cpu",
+  "torchvision": "0.26.0+cpu",
+  "pillow": "13.0.0",
+  "cpu_precision": "FP16 autocast on FP32 checkpoint",
+  "original_precision": "CUDA FP16 autocast on FP32 checkpoint",
+  "device": "CPU",
+  "batch": 8,
+  "threads": 3,
+  "cohorts": {
+    "test": {
+      "images": 19,
+      "grade_matches": 18,
+      "mismatching_case_ids": [
+        "c_f584032edff1591308e1"
+      ],
+      "checked_scores": 95,
+      "max_absolute_score_difference": 0.0146484375,
+      "mean_absolute_score_difference": 0.00325927734375,
+      "case_max_difference_p95": 0.008496093749999985,
+      "original_correct": 7,
+      "cpu_correct": 7,
+      "seconds": 11.32,
+      "original_QWK": 0.5525902668759812,
+      "cpu_QWK": 0.5468998410174881
+    },
+    "development": {
+      "images": 4,
+      "grade_matches": 4,
+      "mismatching_case_ids": [],
+      "checked_scores": 20,
+      "max_absolute_score_difference": 0.0087890625,
+      "mean_absolute_score_difference": 0.0029296875,
+      "case_max_difference_p95": 0.008642578125,
+      "original_correct": 1,
+      "cpu_correct": 1,
+      "seconds": 4.0,
+      "original_QWK": 0.0,
+      "cpu_QWK": 0.0
+    }
+  },
+  "case_selection": "Cases specified by the caller"
+}

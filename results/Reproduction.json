@@ -1,0 +1,621 @@
+{
+  "completed_utc": "2026-12-09T09:23:46.210581+00:00",
+  "scope": "CPU analysis of archived study and extension predictions and logs",
+  "dataset_source": {
+    "citation": "Chen, Pingjun (2018). Knee Osteoarthritis Severity Grading Dataset. Mendeley Data, V1.",
+    "url": "https://data.mendeley.com/datasets/56rmx5bjcr/1",
+    "doi": "10.17632/56rmx5bjcr.1",
+    "release_date": "2018-09-04",
+    "license_as_listed": "CC BY 4.0",
+    "upstream_cohort": "Osteoarthritis Initiative (OAI)",
+    "source_identified_by": "thesis researcher",
+    "methods_paper_doi": "10.1016/j.compmedimag.2019.06.002",
+    "published_acquisition": "baseline bilateral posteroanterior fixed-flexion radiographs",
+    "published_core_knees": 8260,
+    "observed_core_knees": 8260,
+    "observed_filename_groups": 4130,
+    "published_test_knees": 1656,
+    "observed_test_knees": 1656,
+    "observed_test_filename_groups": 828,
+    "published_test_counts_KL0_to_KL4": [
+      639,
+      296,
+      447,
+      223,
+      51
+    ],
+    "observed_test_counts_KL0_to_KL4": [
+      639,
+      296,
+      447,
+      223,
+      51
+    ],
+    "identity_evidence": "Every retained prefix is linked to a bilateral same-split source record in the Mendeley release. Clinical participant identifiers and reading records were not independently reconciled with OAI.",
+    "reference_grade": "KL grade supplied with each image. The original per-knee reading and adjudication for this working export have not been independently verified.",
+    "published_filename_convention_reference": "10.1007/s44163-026-02809-5",
+    "public_image_verification": {
+      "audit_date": "2026-12-09",
+      "mendeley_version": 1,
+      "mendeley_doi": "10.17632/56rmx5bjcr.1",
+      "mendeley_archive": "KneeXrayData.zip",
+      "mendeley_archive_sha256_as_listed_by_repository": "3b4b93b3a3e2e2f059684f5d2b8bbd05aa7776d0199365fc6db51b93dc667505",
+      "mendeley_archive_size_as_listed_by_repository": 7171571746,
+      "mendeley_member_prefix": "KneeXrayData/ClsKLData/kneeKL224/",
+      "mendeley_public_file_id": "205a9a5d-5de5-4f06-8f63-e430ed23ca44",
+      "kaggle_url": "https://www.kaggle.com/datasets/shashwatwork/knee-osteoarthritis-dataset-with-severity",
+      "kaggle_archive_sha256_measured": "9224efa3346c05b8cf5092cc82d847aadfb457c84dedbc3179fcf7aa7f740421",
+      "source_scope": "All 224-pixel crop members were read independently from each public distribution. Only the relevant byte ranges of the Mendeley archive were downloaded. Its full-container SHA-256 is repository metadata.",
+      "canonical_sorted_path_sha256_csv_digest": "0b2f331fbe4f01db89c08a1329dbe1f57585f294cf6a2a1b04e24d6145dff1a8",
+      "canonical_digest_recipe": "SHA-256 of UTF-8 CSV with header relative_path,byte_hash, sorted by relative_path, LF line endings and a final LF. Each byte_hash is a lowercase SHA-256 of PNG bytes.",
+      "matched_working_paths_and_byte_hashes_per_source": 9786,
+      "matched_kaggle_decoded_pixel_hashes_dimensions_and_difference_hashes": 9786,
+      "retained_knee_files": 8260,
+      "excluded_auto_test_files": 1526,
+      "publisher_bilateral_detection_filenames_and_splits_matched": 4130,
+      "publisher_sorted_h5_paths_sha256": "e1b33b59ef3aeb38b18e9f87a9d98ecc71a810ca6bc4b881b44214d8aa737ae2",
+      "h5_digest_recipe": "SHA-256 of all 4,130 publisher paths under KneeXrayData/DetKneeData/H5/ ending .h5, lexicographically sorted, UTF-8, joined by LF with a final LF.",
+      "identity_scope": "The original derived release provides a same-split bilateral record, its origin_im identifier, and R/L grades for each retained pair. The depositor's code uses the prefix as pat_id. The OAI clinical-participant crosswalk and reader/adjudication records were not independently reconciled.",
+      "publisher_bilateral_origin_im_matches_filename": 4130,
+      "publisher_side_specific_grades_checked": 8260,
+      "side_specific_grade_disagreements": 0,
+      "publisher_grades_crosswalk_sha256": "97deb5fecb43a07f42855e82587a7962304aa0856bac62eab8000ed9c9caade2",
+      "publisher_grades_crosswalk_recipe": "SHA-256 of UTF-8 CSV with fields split,prefix,right_kl,left_kl sorted on split,prefix and LF line endings, including a final LF. origin_im and HDF5 filename stem agreed in every record.",
+      "published_h5_writer": "https://github.com/PingjunChen/GradingKneeOA/blob/dc19c2462111c3c5b27066e738fc11ddf57a6407/DetJoint/preprocess/save_det_h5.py",
+      "published_split_code": "https://github.com/PingjunChen/GradingKneeOA/blob/dc19c2462111c3c5b27066e738fc11ddf57a6407/DetJoint/preprocess/split_train_val_test.py",
+      "original_working_manifest_sha256": "b3f5afa3e05f497dbee3cf57c053deee475e6ef56d00253ca3662a2aa9cf9b8c",
+      "technical_source_note": "The companion paper describes grade-wise stratification by left-knee grade. The released splitting script uses right-knee grade. This audit used the released file allocations directly."
+    },
+    "working_split_verification": {
+      "retained_groups_by_split": {
+        "train": 2889,
+        "val": 413,
+        "test": 828
+      },
+      "auto_test_groups_overlapping_test": 811,
+      "balanced_pilot_images": 50,
+      "balanced_pilot_filename_groups": 49,
+      "cross_split_pairs_screened": 15708852,
+      "dhash_counts_at_distances_zero_through_four": {
+        "train/val": [
+          196,
+          1289,
+          4476,
+          12242,
+          27307
+        ],
+        "train/test": [
+          359,
+          2594,
+          9279,
+          24853,
+          54221
+        ],
+        "val/test": [
+          61,
+          384,
+          1437,
+          3576,
+          7728
+        ]
+      },
+      "flagged_pairs_total": 150002,
+      "exact_byte_duplicates": 0,
+      "exact_decoded_pixel_duplicates": 0
+    }
+  },
+  "research_questions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 42,
+  "bootstrap_draws": 2000,
+  "resampling_unit": "provisional filename group",
+  "cases_per_test_configuration": 1656,
+  "test_groups": 828,
+  "original_test_configurations": 8,
+  "model_families": [
+    "ResNet-18",
+    "Qwen2.5-VL-3B",
+    "EfficientNetV2-S",
+    "InternVL3.5-4B",
+    "MedGemma 1.5 4B"
+  ],
+  "original_comparison_rows_checked": 41,
+  "supplemental_rows_checked": 42,
+  "cohorts": {
+    "test": {
+      "images": 1656,
+      "configurations": 9
+    },
+    "development": {
+      "images": 414,
+      "configurations": 9
+    },
+    "balanced_pilot50": {
+      "images": 50,
+      "configurations": 12
+    },
+    "diagnostic5_scored": {
+      "images": 5,
+      "configurations": 6
+    },
+    "diagnostic5_generated": {
+      "images": 5,
+      "configurations": 6
+    }
+  },
+  "medgemma50_scored_correct": 10,
+  "medgemma50_strict_generated_grades": 0,
+  "efficientnet_paired_intervals_verified": 6,
+  "source_archives": {
+    "medgemma50": {
+      "archive": "MedGemma15_pilot50_44d9537720ee3f28.zip",
+      "sha256": "e9fca58b4b1a1859b676c9361e6c72211be86eb77c29fe80393cd7e2a97bd7fe",
+      "members_used": [
+        "medgemma_scored_with_evaluator_labels.csv",
+        "development_pilot_metrics.csv",
+        "generation_summary.json",
+        "experiment_plan.json",
+        "session_status.json"
+      ]
+    },
+    "internvl50": {
+      "archive": "24da75cf2ffb4d4b_InternVL_development.zip",
+      "sha256": "726fc05f0aeb8db5f11340c8cc4f8271e1bfef66271c489a6b6156dd7f2ceee0",
+      "members_used": [
+        "all_predictions.csv",
+        "evaluator.csv"
+      ]
+    },
+    "efficientnet_test": {
+      "archive": "1bc856efeecf0244_EfficientNet_frozen_test_results.zip",
+      "sha256": "5a5723be76aa9472685483793d8ac2b140040c6256f9861ea6a38d6409c38e96",
+      "members_used": [
+        "paired_test_predictions.csv",
+        "paired_test_difference_intervals.csv"
+      ]
+    },
+    "efficientnet_dev": {
+      "archive": "da9d9bfd62c21c77_EfficientNet_results.zip",
+      "sha256": "44888327ae71a996811c33f6beb2128c8fdaed5a23509f90218e46f4b6f2906c",
+      "members_used": [
+        "paired_development_predictions.csv"
+      ]
+    },
+    "diagnostic5": {
+      "archive": "Knee_OA_Model_Diagnostics_26bc1fc2f288ad03.zip",
+      "sha256": "24e54adef96ef37e59c2dedda6550aadafca237aabcecafc23caff1cdae392d2",
+      "members_used": [
+        "original_predictions_with_evaluator.csv"
+      ]
+    }
+  },
+  "embedded_input_sha256": "d7da341cf4b9c471979ce0a47678f6cd03427179039561b5dd47a55940934893",
+  "additional_input_sha256": "410f0b15263cd2208f7015231fceea9bd2e015418dca1866c05c302b8adc089c",
+  "run_contract": "99d2f6355acf53124ec11829435e74f113187ae42ff00c608dafd8cf39471a1f",
+  "matched_original_outputs": [
+    "RQ2_paired_contrasts.csv",
+    "RQ3_correctness_transitions.csv",
+    "RQ3_paired_contrasts.csv",
+    "RQ4_calibration_contrasts.csv",
+    "RQ5_confidence_vs_random.csv",
+    "RQ5_release_review_accounting.csv",
+    "RQ6_case_stability.csv",
+    "RQ6_perturbation_effects.csv",
+    "RQ6_stability_by_grade.csv",
+    "RQ6_visual_input_controls.csv",
+    "Table_05.csv",
+    "Table_06.csv",
+    "Table_07.csv",
+    "Table_08.csv",
+    "Table_09.csv",
+    "Table_10.csv",
+    "Table_11.csv",
+    "Table_12.csv",
+    "Table_13.csv",
+    "Table_14.csv",
+    "Table_15.csv",
+    "Table_16.csv",
+    "Table_17.csv",
+    "Table_18.csv",
+    "primary_estimand.json",
+    "reliability_15_bins_all_conditions.csv",
+    "risk_coverage_cnn_full.csv",
+    "risk_coverage_lora_20.csv",
+    "risk_coverage_vlm_p0.csv",
+    "training_resources_all_attempts.csv"
+  ],
+  "rtol": 1e-08,
+  "atol": 1e-10,
+  "core_tables_csv": 21,
+  "core_figures_pdf": 21,
+  "additional_tables_csv": 6,
+  "additional_figures_pdf": 4,
+  "tables_csv": 27,
+  "figures_pdf": 25,
+  "bootstrap_replay_seconds_by_question": {
+    "1": 6.58,
+    "2": 10.99,
+    "3": 9.87,
+    "4": 39.55,
+    "5": 517.69,
+    "6": 13.02,
+    "7": 6.67
+  },
+  "seconds_before_packaging": 631.82,
+  "audit_edition": "2026-12-09",
+  "historical_source_verification": {
+    "study_file_sha256_checks": 194,
+    "frozen_protocol_sha256_checks": 44,
+    "recovered_weights": [
+      {
+        "model": "ResNet_full",
+        "archive_member": "checkpoints/cnn_full.pt",
+        "bytes": 44791435,
+        "sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da",
+        "matches_received_audit": true,
+        "verification": "saved file bytes verified; loading and inference not rerun"
+      },
+      {
+        "model": "ResNet_20",
+        "archive_member": "checkpoints/cnn_20.pt",
+        "bytes": 44785867,
+        "sha256": "02584b815df67283506e2584d77cafeae9be7867cd6b9758b689ce7069f2bd69",
+        "matches_received_audit": true,
+        "verification": "saved file bytes verified; loading and inference not rerun"
+      },
+      {
+        "model": "Qwen_LoRA_20",
+        "archive_member": "checkpoints/lora_20/adapter_model.safetensors",
+        "bytes": 7391728,
+        "sha256": "591179497a7222de84175c4bea7e3cc37330a354344daffe88e663771f43889f",
+        "matches_received_audit": true,
+        "verification": "saved file bytes verified; loading and inference not rerun"
+      }
+    ],
+    "report_input_study_members_checked": 139,
+    "compact_case_score_rows_compared_to_full_jsonl": 22556,
+    "source_extension_archives_verified": 5,
+    "independent_model_cohort_metric_rows": 42,
+    "metric_tolerance": 1e-12
+  },
+  "archived_model_record_validation": {
+    "EfficientNet_test_vectors": 1656,
+    "EfficientNet_development_vectors": 414,
+    "EfficientNet_checkpoint_SHA256_recorded": "a87c0eef1a55dfc8f60e8cdeb4f048cbb4490ed6fa4d07e2cd4d1f717e373b87",
+    "InternVL_original_responses_reparsed": 100,
+    "MedGemma_legacy_candidate_vectors": 50,
+    "MedGemma_legacy_context_tokens": 315,
+    "MedGemma_native_diagnostic_context_tokens": 314,
+    "Qwen_native_diagnostic_scores_matching_archived": 25,
+    "diagnostic_written_responses_reparsed": 30
+  },
+  "separate_cpu_resnet_replay": {
+    "scope": "CPU image-to-logit reproduction with the original recovered weights",
+    "python": "3.12.16",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "pillow": "13.0.0",
+    "batch": 24,
+    "threads": 3,
+    "results": [
+      {
+        "configuration": "cnn_full",
+        "split": "calibration",
+        "variant": "original",
+        "images": 412,
+        "identical_grades": 412,
+        "max_abs_logit_difference": 5.0067901611328125e-05,
+        "median_case_max_abs_logit_difference": 1.2561678886413574e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "development",
+        "variant": "original",
+        "images": 414,
+        "identical_grades": 414,
+        "max_abs_logit_difference": 5.340576171875e-05,
+        "median_case_max_abs_logit_difference": 1.300126314163208e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "blur_0.5",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 5.1975250244140625e-05,
+        "median_case_max_abs_logit_difference": 1.2129545211791992e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "blur_1.0",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 3.4809112548828125e-05,
+        "median_case_max_abs_logit_difference": 1.3768672943115234e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "jpeg_60",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 3.4809112548828125e-05,
+        "median_case_max_abs_logit_difference": 1.1086463928222656e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "jpeg_80",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 3.635883331298828e-05,
+        "median_case_max_abs_logit_difference": 1.3768672943115234e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "noise_0.01",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 5.745887756347656e-05,
+        "median_case_max_abs_logit_difference": 1.3738870620727539e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "noise_0.03",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 5.0067901611328125e-05,
+        "median_case_max_abs_logit_difference": 1.0609626770019531e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "robustness",
+        "variant": "original",
+        "images": 100,
+        "identical_grades": 100,
+        "max_abs_logit_difference": 5.1975250244140625e-05,
+        "median_case_max_abs_logit_difference": 1.2218952178955078e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_full",
+        "split": "test",
+        "variant": "original",
+        "images": 1656,
+        "identical_grades": 1656,
+        "max_abs_logit_difference": 6.771087646484375e-05,
+        "median_case_max_abs_logit_difference": 1.2159347534179688e-05,
+        "weight_sha256": "7b0468bc5e87a1b16f8da79b77e456d8f8356adf65592154fd32b6e8f17967da"
+      },
+      {
+        "configuration": "cnn_20",
+        "split": "calibration",
+        "variant": "original",
+        "images": 412,
+        "identical_grades": 412,
+        "max_abs_logit_difference": 4.7206878662109375e-05,
+        "median_case_max_abs_logit_difference": 1.0013580322265625e-05,
+        "weight_sha256": "02584b815df67283506e2584d77cafeae9be7867cd6b9758b689ce7069f2bd69"
+      },
+      {
+        "configuration": "cnn_20",
+        "split": "development",
+        "variant": "original",
+        "images": 414,
+        "identical_grades": 414,
+        "max_abs_logit_difference": 3.695487976074219e-05,
+        "median_case_max_abs_logit_difference": 1.0088086128234863e-05,
+        "weight_sha256": "02584b815df67283506e2584d77cafeae9be7867cd6b9758b689ce7069f2bd69"
+      },
+      {
+        "configuration": "cnn_20",
+        "split": "test",
+        "variant": "original",
+        "images": 1656,
+        "identical_grades": 1656,
+        "max_abs_logit_difference": 6.222724914550781e-05,
+        "median_case_max_abs_logit_difference": 9.939074516296387e-06,
+        "weight_sha256": "02584b815df67283506e2584d77cafeae9be7867cd6b9758b689ce7069f2bd69"
+      }
+    ],
+    "grade_disagreements": []
+  },
+  "independent_efficientnet_checkpoint_replay": {
+    "verified_checkpoint_sha256": "a87c0eef1a55dfc8f60e8cdeb4f048cbb4490ed6fa4d07e2cd4d1f717e373b87",
+    "precision": "FP32 CPU versus original CUDA with FP16 autocast",
+    "cohorts": [
+      {
+        "cohort": "test",
+        "images": 1656,
+        "grade_agreements": 1637,
+        "original_correct": 1073,
+        "cpu_correct": 1075,
+        "original_QWK": 0.8143689054934472,
+        "cpu_QWK": 0.8141776742371208,
+        "max_abs_logit_difference": 0.7807285785675049
+      },
+      {
+        "cohort": "development",
+        "images": 414,
+        "grade_agreements": 410,
+        "original_correct": 277,
+        "cpu_correct": 277,
+        "original_QWK": 0.84169274461251,
+        "cpu_QWK": 0.84169274461251,
+        "max_abs_logit_difference": 0.4962444305419922
+      }
+    ],
+    "targeted_cpu_fp16_followup_on_fp32_disagreements": {
+      "test": {
+        "images": 19,
+        "grade_matches": 18,
+        "mismatching_case_ids": [
+          "c_f584032edff1591308e1"
+        ],
+        "checked_scores": 95,
+        "max_absolute_score_difference": 0.0146484375,
+        "mean_absolute_score_difference": 0.00325927734375,
+        "case_max_difference_p95": 0.008496093749999985,
+        "original_correct": 7,
+        "cpu_correct": 7,
+        "seconds": 11.32,
+        "original_QWK": 0.5525902668759812,
+        "cpu_QWK": 0.5468998410174881
+      },
+      "development": {
+        "images": 4,
+        "grade_matches": 4,
+        "mismatching_case_ids": [],
+        "checked_scores": 20,
+        "max_absolute_score_difference": 0.0087890625,
+        "mean_absolute_score_difference": 0.0029296875,
+        "case_max_difference_p95": 0.008642578125,
+        "original_correct": 1,
+        "cpu_correct": 1,
+        "seconds": 4.0,
+        "original_QWK": 0.0,
+        "cpu_QWK": 0.0
+      }
+    }
+  },
+  "recovered_medgemma_source": {
+    "original_source_file": "MedGemma15_Original_Legacy50.ipynb",
+    "original_saved_names": [
+      "MedGemma15_Knee_OA_Pilot50 (1).ipynb",
+      "MedGemma15_Knee_OA_Pilot50(1).ipynb"
+    ],
+    "original_source_sha256": "4f7bcf2587934b7e99bbfb866222690f0c8ac00ca898f9e785a6005204aaf1f2",
+    "source_size_bytes": 36169,
+    "pilot_archive": "MedGemma15_pilot50_44d9537720ee3f28.zip",
+    "pilot_archive_sha256": "e9fca58b4b1a1859b676c9361e6c72211be86eb77c29fe80393cd7e2a97bd7fe",
+    "diagnostic_archive": "Knee_OA_Model_Diagnostics_26bc1fc2f288ad03.zip",
+    "diagnostic_archive_sha256": "24e54adef96ef37e59c2dedda6550aadafca237aabcecafc23caff1cdae392d2",
+    "experiment_plan_matches_reconstructed_original_source_dict": true,
+    "exact_plan_sha256": "44d9537720ee3f283f8fd127f7e8512263f1e045692e05600382fa832934da46",
+    "model_revision_recorded_at_execution": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b",
+    "original_revision_selection": "Original code resolved model repository HEAD at run start and then pinned its SHA within the session; a repeat should pin the recorded revision explicitly.",
+    "model": "google/medgemma-1.5-4b-it",
+    "legacy_input": "The template was rendered as text, then passed with the image to the default processor with no add_special_tokens override; the legacy diagnostic directly measured 2 leading BOS tokens on all 5 paired cases.",
+    "geometry": {
+      "working_crops": "224 x 224 grayscale PNGs converted to RGB",
+      "observed_all_50_tensor_shape": [
+        1,
+        3,
+        896,
+        896
+      ],
+      "pan_and_scan": false,
+      "observed_all_50_context_tokens": 315,
+      "distinct_processed_image_hashes": 50
+    },
+    "comparison_to_5_case_diagnostic": {
+      "confirmed_legacy_bos_counts": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "confirmed_native_bos_counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "legacy_case_pixel_hashes_match_original_pilot": true,
+      "legacy_candidate_scores_match_all_25": true,
+      "legacy_context": 315,
+      "native_context": 314
+    },
+    "interpretation": "Both saved notebooks match each other and the historical code path and exact plan. The historical pilot archive contains plan/predictions but no executed notebook or source-file hash, so it cannot attest that a particular copy was the file executed.",
+    "review_source_sha256": "0df76fe56a4b40f5d4eb789221ec0aa8ffd99d7aad78d90007db3dd33432478d",
+    "review_source_size_bytes": 38350,
+    "review_source_scope": "The reviewer copy changes identity, source-only metadata and path discovery. Original source size and SHA-256 identify the archived historical file."
+  },
+  "reported_statistical_corrections": {
+    "RQ5": "Exact integer tie comparisons on 2,000 draws and a sensitivity analysis on 50,000 draws.",
+    "RQ6": "Exact rational tie comparisons on the historical 2,000 draws."
+  },
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "ipython": "9.19.1"
+  },
+  "member_sha256": {
+    "tables/Table_1.1.csv": "df61d77f31534ea2c25a1baf0e6c47915c06238e2d9a776360d9243cd54b3838",
+    "tables/Table_1.2.csv": "568da75e5e9ce80bb793bfab854a602706c3e0f822bfe7380597061b837c5f9f",
+    "tables/Table_1.3.csv": "9c8b8c1bbb9dc29ce36a98841a1729429203b5f08071f28d9b5c84ec4df3244b",
+    "tables/Table_2.1.csv": "9d2472530a8bd44983e2c8b5b1b51143bfcaee71898096ffcc7bdfb9eefc99ff",
+    "tables/Table_2.2.csv": "49a5cb8108db727d077b6dc8e5558a32141d718795568aa3ee1a5c9a8cfcd7c8",
+    "tables/Table_2.3.csv": "0fb1d1c4054b6fea990e0e2cf7dd7bda89f9123af63bb9372e7d8725530e5d2f",
+    "tables/Table_3.1.csv": "119a603e4e86280fe3edca37e59840e9c3e2dc2d7c525098374203a645de8c3f",
+    "tables/Table_3.2.csv": "b142cd8173327dab20a0087cfd254ac48ab243e1eeb9f201684267721d3b73df",
+    "tables/Table_3.3.csv": "add2cc7ad946725ca0ca83c82387dbaf5956f6f0ebb062a2606888f89d8aa3af",
+    "tables/Table_4.1.csv": "7da69c9e74b9d99f69a1d295e3a0f3c861024c3c2c090da83e04a9855195422f",
+    "tables/Table_4.2.csv": "75e31704302eaeaab3610db0a27737ee14a3ddc2741e9cb82b41bc5ad277cabe",
+    "tables/Table_4.3.csv": "dada2fc35e25cedafe3c2db5519be835da8662b44d1bfbcd67faf918be4b67be",
+    "tables/Table_5.1.csv": "ed047d981ce23d7025036a8425b5ba1a27c484caa5254649c172aa4b5c9163c3",
+    "tables/Table_5.2.csv": "3130ae8bf9170c5408a9e1da437c07e356fee9816fd997237fe236dd75bbbe7a",
+    "tables/Table_5.3.csv": "f04b18f6a928ed691fab8f12ee242a4421811bd18da06b85c25fbf8bd3291f69",
+    "tables/Table_6.1.csv": "a3ae0408be7ad186fdb84a9e5d85726f0b9f9320e7da6dc7127cdc29099802e2",
+    "tables/Table_6.2.csv": "6937cfb530428857718fd9cc09d02f46b141424daa1725c239d3ec9b3110a738",
+    "tables/Table_6.3.csv": "59cd367864135ba2144cd47c57e3bd53cd73ea0fd455bec172b57d5487baee8e",
+    "tables/Table_7.1.csv": "cdcf23f8599bd2fd53c7973c7e56cd772a6fb8b5d907210b12f1f636f10a9c27",
+    "tables/Table_7.2.csv": "f9ab348515683531b55e065d5ebe7aee88bfc8bc1744e539d39a68594dcf219f",
+    "tables/Table_7.3.csv": "1a48ac1d7140f1ed31e49f7edbbb51ed11c473921aa5bae79a616e3d3232802f",
+    "additional_models/tables/Table_S1_heldout_test_1656.csv": "37b373da3c4ca6ae5eb9377898064cd3bcbbf9780fb99af0ded77b822529181b",
+    "additional_models/tables/Table_S2_efficientnet_paired_test.csv": "749124343ba57af6bd83333bc7c610842250326638d516e0aa37edbfa6be7913",
+    "additional_models/tables/Table_S3_development_414.csv": "f64e8095977a4a7774ea35076e55963af96577bc28997b25e891dc13560ff9dd",
+    "additional_models/tables/Table_S4_balanced_pilot_50_all_families.csv": "4ec79ae1f615e62b1a5232382bf20be21de9f9203d0b20000cf5a16cdb831cdc",
+    "additional_models/tables/Table_S5_medgemma_50_output_rules.csv": "9a4f768196b7a356a054ebcfbd78fcdd9cd790e0379d547a50e349c873d39e1a",
+    "additional_models/tables/Table_S6_diagnostics_5.csv": "e680227a8ec2a2a38ae69d93ddb981d0930e8ff30b7cf2e19abcdebf0f171997",
+    "figures/Figure_1.1.pdf": "1ee33744882f30ccc01c8aa8d779572ba865027fa09c470b5c9fbb6cc960c136",
+    "figures/Figure_1.2.pdf": "1ac9dd33cc25e50449ed1ffefaf8a4df80c993be51c6d47515469c41dd4e4bad",
+    "figures/Figure_1.3.pdf": "37f73c3b9a42e968b44fa74cd1cf8c850fc66ccfb0a41bdd8319d0ae02c8d033",
+    "figures/Figure_2.1.pdf": "818a0da1a852e6fc35dade6f5cf5f3a46b7e9b8f509ecba1c9000e76a14aebae",
+    "figures/Figure_2.2.pdf": "2db24112d942b9714ccb0a1467e917b77a24e534d08fa0ccb078090b42ec74f4",
+    "figures/Figure_2.3.pdf": "eb242660d90325ef4547c925d04be18392de881a2185f4ad7e0313a2b227e448",
+    "figures/Figure_3.1.pdf": "60a3b8a41fe22d97a2a80e5133be0e51789cdc0b87a1904c11218e09bbe5eac7",
+    "figures/Figure_3.2.pdf": "5196d2662a7c1cf6fb185a262e68f06e448cf824723d29a011ec5a1dfb6e3a92",
+    "figures/Figure_3.3.pdf": "0dd56218122ddb8fa67c633ef3086877593a8ee632c0416028869d1d15d6e6c8",
+    "figures/Figure_4.1.pdf": "35b0ff51465ee29e0c3b12086f88281632faf82af9aa4da5d4c0f557a32c4dc3",
+    "figures/Figure_4.2.pdf": "a29c74fccae6d6ccea44a09ae3ad54b6fe0ac9d87337a4af9a75f6d4e31b13cb",
+    "figures/Figure_4.3.pdf": "8180fd522a17cc19cd4bab7ce2e4bc2bd2ac097bcdf4d9b8e4788c86b636e2ca",
+    "figures/Figure_5.1.pdf": "5ed80a8a6ecf95ffe5462569c7e6858090ccdd294c42d70a9a5f6d1d55f2a2de",
+    "figures/Figure_5.2.pdf": "0d5d2b3a53941d5cf9caa627dcf7f84fabaf48495c6f054dcdb10960339ead81",
+    "figures/Figure_5.3.pdf": "1b2b1f55734dce719ea62a77bfef721e7b98f8275d5442e73228e599cbc4b5d2",
+    "figures/Figure_6.1.pdf": "33cdb6aab6fbdebb518615c1fc3e2bf40ae925bd28b8ca0c15f1a35a9873adf7",
+    "figures/Figure_6.2.pdf": "da702973a3c4dca840fba8313fd0244e78c5997bd5d46fd2e811ecd85d06464a",
+    "figures/Figure_6.3.pdf": "2a8811e6f99a4f342aa4e1587542c2aa79d732fe1bd53a83c268f718769c5ad9",
+    "figures/Figure_7.1.pdf": "e8422740c24ab656ea0f9c0626d043aa2d18d189db437218a2291202d80f5699",
+    "figures/Figure_7.2.pdf": "41dc3701a83a0105ac0f8fb529147af3e0c7751fb5d155f5c861585d88e1b8c2",
+    "figures/Figure_7.3.pdf": "f58c7aaf2828e019e948a77744774123fea9e9da8fe84fc673cf7f7690985929",
+    "additional_models/figures/Figure_S1_efficientnet_heldout_recall.pdf": "069e97140a17f6420ec0d4eb8abf3938f79fef869b66b0ed458a5b4f794ac103",
+    "additional_models/figures/Figure_S2_development_414_agreement.pdf": "2438110ec82435811bf32cdfe68a098511cba89735f0eb649c2a8a119ab36a8b",
+    "additional_models/figures/Figure_S3_balanced_pilot_50_predicted_grades.pdf": "2fd9c66f0a1d7ae818822f31a1d1e0bec7726cf1d7ec189ace11da6ac3277685",
+    "additional_models/figures/Figure_S4_diagnostics_5_output_rules.pdf": "76a97a19d32ac42b27389369cd3ba6b897abffa472fa59d519d598c19076a364",
+    "Captions.csv": "072175071162e1d934aa7836416b1d0ec0f61559986725bd8200a16a8e27c71d"
+  }
+}

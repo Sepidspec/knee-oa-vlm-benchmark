@@ -1,0 +1,10 @@
+Cohort,Model,Configuration,Evidence,Output rule,Images,Correct,Accuracy,QWK,Macro F1,KL1 recall,MAE
+Held-out test,ResNet-18 (full),cnn_full,Original test protocol,Classifier argmax,1656,1028,0.6207729468599034,0.7422383602260276,0.5810893945785655,0.060810810810810814,0.517512077294686
+Held-out test,EfficientNetV2-S,full_refit,Post hoc test extension,Classifier argmax,1656,1073,0.6479468599033816,0.8143689054934472,0.6521749404541481,0.3277027027027027,0.411231884057971
+Held-out test,ResNet-18 (20%),cnn_20,Original test protocol,Classifier argmax,1656,674,0.40700483091787437,0.5535453975411355,0.42119311156994216,0.3581081081081081,0.7832125603864735
+Held-out test,Qwen P0,vlm_p0,Original test protocol,Five candidate grade scores,1656,447,0.26992753623188404,0.0,0.08502139800285306,0.0,1.1467391304347827
+Held-out test,Qwen P1 rubric,vlm_p1,Original test protocol,Five candidate grade scores,1656,644,0.3888888888888889,0.029124635368620422,0.12813714594475112,0.0,1.2155797101449275
+Held-out test,Qwen S1 few-shot,vlm_s1,Original test protocol,Five candidate grade scores,1656,411,0.24818840579710144,0.04375639515233898,0.1197193690388848,0.0,1.2234299516908214
+Held-out test,Qwen S2 few-shot,vlm_s2,Original test protocol,Five candidate grade scores,1656,447,0.26992753623188404,0.013526548374795277,0.10245855271746225,0.0,1.1557971014492754
+Held-out test,Qwen S3 few-shot,vlm_s3,Original test protocol,Five candidate grade scores,1656,448,0.27053140096618356,0.005891011424216552,0.09755858627604047,0.0,1.1521739130434783
+Held-out test,Qwen LoRA (20%),lora_20,Original test protocol,Five candidate grade scores,1656,673,0.40640096618357485,0.13819661923771398,0.1650774711507321,0.0,1.1268115942028984
